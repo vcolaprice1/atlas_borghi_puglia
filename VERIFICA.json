@@ -1,0 +1,7 @@
+{
+  "static_assets": "PASS",
+  "geojson_features_validated": 12714,
+  "data_consistency": "PASS",
+  "browser_visual_qa": "NOT COMPLETED — localhost unavailable",
+  "functional_dom_tests": "PASS — 3 tabs, years, filters, modes, legends and metrics; MapLibre stubbed"
+}

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+
+
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+
+
+
+
+
+
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <style>.shinyjs-hide { display: none !important; }</style>
+
+
+
+<style>
+    .navbar {
+      position: fixed !important;
+      top: 0;
+      width: 100%;
+      z-index: 2000; /* Più alta delle legende */
+    }
+
+    body {
+  padding-top: 70px;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 100px !important; /* o 110px se serve più spazio */
+  }
+}
+
+
+    .navbar-default {
+      background-color: #e3f2fd;
+      border-color: #bbdefb;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-default .navbar-nav > li > a {
+      color: #0d47a1 !important;
+      font-weight: 500;
+      border-radius: 8px;
+      margin: 4px;
+      padding: 12px 24px !important;
+      white-space: nowrap;
+    }
+
+    .navbar-default .navbar-nav > .active > a,
+    .navbar-default .navbar-nav > li > a:hover {
+      background-color: #bbdefb !important;
+      color: #0d47a1 !important;
+    }
+
+    .navbar-default .navbar-brand {
+      color: #0d47a1 !important;  /* Titolo azzurro */
+      font-weight: bold;
+    }
+
+    /* Allineamento orizzontale anche su schermi piccoli */
+    .navbar-collapse {
+      flex-wrap: nowrap !important;
+      overflow-x: auto;
+    }
+
+    .navbar-nav {
+      display: flex !important;
+      flex-direction: row !important;
+      white-space: nowrap;
+    }
+
+    .navbar-nav > li {
+      flex: 0 0 auto !important;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-default .navbar-nav > li > a {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+        margin: 2px;
+        border-radius: 4px;
+      }
+      .navbar-default .navbar-brand {
+        font-size: 16px !important;
+      }
+    }
+
+    #legend_panel,
+    #legend_access_panel,
+    .leaflet-control {
+      z-index: 1000 !important; /* sotto la navbar */
+    }
+  </style>
+<title>Atlante dei borghi pugliesi</title>
+
+
+
+
+<link href="vendor/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet"/><link href="vendor/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"/><link href="vendor/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"/><link href="vendor/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet"/><link href="vendor/leaflet-1.3.1/leaflet.css" rel="stylesheet"/><link href="vendor/leafletfix-1.0.0/leafletfix.css" rel="stylesheet"/><link href="vendor/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet"/><link href="vendor/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet"/><link href="vendor/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet"/><link href="vendor/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet"/><link href="vendor/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet"/><link href="vendor/leaflet-awesomemarkers-2.0.3/leaflet.awesome-markers.css" rel="stylesheet"/><link href="vendor/fontawesome-4.7.0/font-awesome.min.css" rel="stylesheet"/><link href="vendor/leaflet-markercluster-1.0.5/MarkerCluster.css" rel="stylesheet"/><link href="vendor/leaflet-markercluster-1.0.5/MarkerCluster.Default.css" rel="stylesheet"/><link href="vendor/maplibre-gl.css" rel="stylesheet"/><style>.leaflet-container{background:#fff}.dataTables_wrapper{margin:24px 0} .nav-link{cursor:pointer} .maplibregl-canvas{outline:none} #load-status{padding:10px 24px;background:#eef6ff} .tab-pane{padding-top:8px}</style></head>
+<body><div id="load-status" role="status">Caricamento dei dati dell’Atlante…</div>
+
+
+
+<div class="container-fluid">
+<body class="bslib-page-navbar">
+<nav class="navbar navbar-default navbar-static-top" data-bs-theme="light" role="navigation">
+<div class="container-fluid">
+<div class="navbar-header">
+<span class="navbar-brand">Atlante dei borghi pugliesi</span>
+</div>
+<ul class="nav navbar-nav nav-underline" data-tabsetid="5984">
+<li class="nav-item">
+<a class="nav-link active" data-bs-toggle="tab" data-value="Abitanti" href="#tab-5984-1">Abitanti</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="tab" data-value="Patrimonio bio-culturale" href="#tab-5984-2">Patrimonio bio-culturale</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-bs-toggle="tab" data-value="Accessibilità" href="#tab-5984-3">Accessibilità</a>
+</li>
+</ul>
+</div>
+</nav>
+<div class="container-fluid">
+<div class="tab-content" data-tabsetid="5984">
+<div class="tab-pane active" data-value="Abitanti" id="tab-5984-1">
+<div class="row">
+<div class="col-sm-12">
+<h6 style="font-size: 18px; font-weight: regular; text-align: left;">Mappa dei borghi della Puglia</h6>
+<p style="font-size: 14px;text-align: justify;">La mappa mostra i borghi presenti nella regione, intesi come comuni con popolazione non superiore ai 5.000 abitanti. I segnaposto dei comuni sono divisi in base a tre classi demografiche visibili nella legenda in basso a sinistra. La ripartizione amministrativa dei territori comunali è segnalata dai confini tratteggiati in grigio. Solo i poligoni dei territori comunali dei borghi sono contrassegnati dai colori legati alla ripartizione in tre classi demografiche.</p>
+<h6 style="font-size: 18px; font-weight: regular; text-align: left;">Come interagire con la mappa?</h6>
+<p style="font-size: 14px;text-align: justify;">La mappa presenta diversi gradi di interattività. Cliccando sui poligoni rappresentanti i territori comunali è possibile accedere alle informazioni amministrative e demografiche di ciascun comune. Al passaggio del puntatore sui segnaposto dei singoli borghi appaiono invece i dati della popolazione dei vari borghi in base al dataset selezionato.</p>
+<div class="row">
+<div class="col-sm-6">
+<div aria-labelledby="selected_year-label" class="form-group shiny-input-radiogroup shiny-input-container" id="selected_year" role="radiogroup">
+<label class="control-label" for="selected_year" id="selected_year-label">Seleziona il dataset da visualizzare</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input checked="checked" name="selected_year" type="radio" value="show_2023"/>
+<span>Popolazione dei borghi nel 2023</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input name="selected_year" type="radio" value="show_2022"/>
+<span>Popolazione dei borghi nel 2022</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input name="selected_year" type="radio" value="show_2011"/>
+<span>Popolazione dei borghi nel 2011</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="col-sm-6">
+<div class="form-group shiny-input-container">
+<div class="checkbox">
+<label>
+<input checked="checked" class="shiny-input-checkbox" id="show_markers_by_color" type="checkbox"/>
+<span>Mostra segnaposto dei borghi pugliesi</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<div style="margin-top: 10px; margin-bottom: 15px;">
+<a class="btn btn-default" download="table.csv" href="data/table.csv" id="download_borghi" target="_blank">
+<i aria-label="download icon" class="fas fa-download" role="presentation"></i>
+                        Scarica dati (.csv)
+                      </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="leaflet html-widget html-fill-item" id="map" style="width:100%;height:calc(100vh - 80px);"></div>
+<div class="datatables html-widget html-fill-item" id="table" style="width:100%;height:auto;"></div>
+</div>
+<div class="tab-pane" data-value="Patrimonio bio-culturale" id="tab-5984-2">
+<div class="row">
+<div class="col-sm-12">
+<h6 style="font-size: 18px; font-weight: regular; text-align: left;">Mappa del patrimonio bio-culturale della Puglia</h6>
+<p style="font-size: 14px;text-align: justify;">Nella seguente mappa è offerta una rappresentazione dei beni bio-culturali che insistono nel territorio regionale di riferimento. I segnaposto arancioni indicano i comuni la cui popolazione non superi i 5.000 abitanti. Il click sui segnaposto permette di accedere ai dati ISTAT più recenti (2017) che offrono una sintesi quantitativa dei beni architettonici e archeologici e delle aree verdi. 
+
+I segnaposto azzurri indicano i siti e i beni riconosciuti all’interno delle liste del Patrimonio UNESCO: siti patrimonio dell’umanità; patrimoni orali e immateriali dell’umanità; geoparchi mondiali.
+
+I segnaposto viola indicano saperi, riti e tradizioni appartenenti al patrimonio immateriale della regione e che ricadono nei comuni la cui popolazione non superi i 5.000 abitanti. Gli indicatori riflettono saperi, riti e tradizioni catalogati da progetti ICCD e IDEA.
+
+I segnaposto rossi indicano la presenza di istituzioni culturali catalogate dal Ministero della Cultura all’interno del dataset dei “Luoghi della cultura” accessibile attraverso i linked open data.
+
+Poligoni di diversa forma e colore offrono la rappresentazione di informazioni di diverso tipo. Attraverso i poligoni sono stati rappresentati e organizzati in livelli i parchi, i corsi e gli specchi d’acqua, i monti indicati tra i beni dei Piani paesaggistici prodotti dalle singole regioni. Infine, attraverso i poligoni è possibile visualizzare i territori dei comuni la cui popolazione non supera i 5.000 abitanti e i confini di tutti i comuni della regione.</p>
+<div class="row">
+<div class="col-sm-4">
+<div aria-labelledby="polygon_checkbox-label" class="form-group shiny-input-checkboxgroup shiny-input-container" id="polygon_checkbox" role="group">
+<label class="control-label" for="polygon_checkbox" id="polygon_checkbox-label">Seleziona i poligoni da mostrare o nascondere:</label>
+<div class="shiny-options-group">
+<div class="checkbox">
+<label>
+<input checked="checked" name="polygon_checkbox" type="checkbox" value="Confini"/>
+<span>Confini comunali</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="polygon_checkbox" type="checkbox" value="Parchi"/>
+<span>Parchi e riserve naturali</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="polygon_checkbox" type="checkbox" value="Acque"/>
+<span>Beni naturali</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="polygon_checkbox" type="checkbox" value="Lingue"/>
+<span>Comunità linguistiche storiche</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="col-sm-4">
+<div aria-labelledby="group_checkbox-label" class="form-group shiny-input-checkboxgroup shiny-input-container" id="group_checkbox" role="group">
+<label class="control-label" for="group_checkbox" id="group_checkbox-label">Seleziona i segnaposto da mostrare o nascondere:</label>
+<div class="shiny-options-group">
+<div class="checkbox">
+<label>
+<input checked="checked" name="group_checkbox" type="checkbox" value="Beni culturali nei borghi"/>
+<span>Beni culturali nei borghi</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="group_checkbox" type="checkbox" value="Beni UNESCO"/>
+<span>Beni UNESCO</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="group_checkbox" type="checkbox" value="Patrimonio immateriale"/>
+<span>Patrimonio immateriale</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="group_checkbox" type="checkbox" value="Istituzioni culturali"/>
+<span>Istituzioni culturali</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="col-sm-4">
+<div class="form-group shiny-input-container">
+<label class="control-label" for="view_mode_cult" id="view_mode_cult-label">Modalità di visualizzazione dei beni culturali:</label>
+<div>
+<select class="shiny-input-select" id="view_mode_cult"><option selected="" value="normal">Singola</option>
+<option value="clustered">Relazionale</option></select>
+
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<div style="margin-top: 10px; margin-bottom: 15px;">
+<a class="btn btn-default" download="table_cult.csv" href="data/table_cult.csv" id="download_cult" target="_blank">
+<i aria-label="download icon" class="fas fa-download" role="presentation"></i>
+                        Scarica dati (.csv)
+                      </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="position: relative;">
+<div class="leaflet html-widget html-fill-item" id="map2" style="width:100%;height:calc(100vh - 80px);"></div>
+<div id="legend_button_panel" style="top:20px;right:20px;width:auto;position:absolute;cursor:inherit; z-index: 1000;">
+<button class="btn btn-default action-button" id="toggle_legend" type="button">
+<i aria-label="circle-info icon" class="fas fa-circle-info" role="presentation"></i>
+                  Legenda
+                </button>
+</div>
+<div id="legend_panel" style="top:70px;right:20px;width:280px;position:absolute;cursor:inherit; 
+      background-color: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      font-size: 13px;
+      z-index: 999;
+      display: none;
+    "><b>Aree protette</b><br/>
+<div><span style="background:rgba(0,151,167,0.8);width:12px;height:12px;display:inline-block;margin-right:6px;"></span>Parchi nazionali</div>
+<div><span style="background:rgba(9,113,56,0.8);width:12px;height:12px;display:inline-block;margin-right:6px;"></span>Parchi regionali</div>
+<div><span style="background:rgba(57,73,131,0.8);width:12px;height:12px;display:inline-block;margin-right:6px;"></span>Riserve naturali</div>
+<br/><b>Beni naturali</b><br/>
+<div><span style="background:rgba(2,136,209,0.8);width:12px;height:12px;display:inline-block;margin-right:6px;"></span>Corsi e specchi d'acqua</div>
+<div><span style="background:rgba(121,85,72,0.8);width:12px;height:12px;display:inline-block;margin-right:6px;"></span>Monti</div>
+<br/><b>Lingue storiche</b><br/>
+<div><span style="background:rgba(220,24,98,0.8);width:12px;height:12px;display:inline-block;margin-right:6px;"></span>Albanese</div>
+<div><span style="background:rgba(255,193,12,0.8);width:12px;height:12px;display:inline-block;margin-right:6px;"></span>Francoprovenzale</div>
+<div><span style="background:rgba(255,229,0,0.8);width:12px;height:12px;display:inline-block;margin-right:6px;"></span>Griko</div>
+<br/><b>Segnaposto</b><br/> <div><span style="background:#F0A61C;width:12px;height:12px;display:inline-block;margin-right:6px; border-radius:50%;"></span>Beni culturali nei borghi</div><div><span style="background:#1F85DE;width:12px;height:12px;display:inline-block;margin-right:6px; border-radius:50%;"></span>Beni UNESCO</div><div><span style="background:#C33131;width:12px;height:12px;display:inline-block;margin-right:6px; border-radius:50%;"></span>Patrimonio immateriale</div><div><span style="background:#622171;width:12px;height:12px;display:inline-block;margin-right:6px; border-radius:50%;"></span>Istituzioni culturali</div></div>
+</div>
+<div class="datatables html-widget html-fill-item" id="table_cult" style="width:100%;height:auto;"></div>
+</div>
+<div class="tab-pane" data-value="Accessibilità" id="tab-5984-3">
+<div class="row">
+<div class="col-sm-12">
+<h6 style="font-size: 18px; font-weight: regular; text-align: left;">Mappa dell’accessibilità alle infrastrutture (stazioni e aeroporti)</h6>
+<p style="font-size: 14px;text-align: justify;">La mappa rappresenta la rete stradale e ferroviaria presente nella regione attraverso linee vettoriali. Le linee grige consentono di visualizzare la rete di autostrade e strade principali e secondarie. Per ragioni di semplificazione e pulizia della mappa sono state escluse le strade urbane e locali. Le linee blu raffigurano l’intero grafo ferroviario regionale.
+
+Le stazioni ferroviarie sono segnalate attraverso i segnaposto blu (clusterizzati) mentre gli aeroporti sono identificati dai segnaposto rossi.
+
+Gli unici territori evidenziati sono quelli dei comuni con popolazione inferiore ai 5.000 abitanti, contraddistinti da una scala colori che classifica i borghi in base alle distanze dalle infrastrutture prese in considerazione: stazioni e aeroporti.
+
+Le linee vettoriali di strade e ferrovie sono state estratte da OpenStreetMap, mentre i dati relativi alle distanze dei borghi sono frutto di una network analysis realizzata con software GIS.</p>
+</div>
+<div class="row">
+<div class="col-sm-6">
+<div aria-labelledby="metrica_access-label" class="form-group shiny-input-radiogroup shiny-input-container" id="metrica_access" role="radiogroup">
+<label class="control-label" for="metrica_access" id="metrica_access-label">Seleziona la metrica da visualizzare:</label>
+<div class="shiny-options-group">
+<div class="radio">
+<label>
+<input checked="checked" name="metrica_access" type="radio" value="Media.generale_2"/>
+<span>Distanza media da aeroporti e stazioni</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input name="metrica_access" type="radio" value="Media.per.aeroporti_strada_2"/>
+<span>Distanza media dagli aeroporti in auto</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input name="metrica_access" type="radio" value="Media.per.aeroporti_treni_2"/>
+<span>Distanza media dagli aeroporti in treno</span>
+</label>
+</div>
+<div class="radio">
+<label>
+<input name="metrica_access" type="radio" value="Media.per.stazioni_strada_2"/>
+<span>Distanza media dalle stazioni in auto</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="col-sm-6">
+<div aria-labelledby="infra_checkbox-label" class="form-group shiny-input-checkboxgroup shiny-input-container" id="infra_checkbox" role="group">
+<label class="control-label" for="infra_checkbox" id="infra_checkbox-label">Seleziona le infrastrutture da visualizzare:</label>
+<div class="shiny-options-group">
+<div class="checkbox">
+<label>
+<input checked="checked" name="infra_checkbox" type="checkbox" value="Aeroporti"/>
+<span>Aeroporti</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="infra_checkbox" type="checkbox" value="Stazioni ferroviarie"/>
+<span>Stazioni ferroviarie</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="infra_checkbox" type="checkbox" value="Tracciato ferroviario"/>
+<span>Tracciato ferroviario</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input checked="checked" name="infra_checkbox" type="checkbox" value="Grafo stradale"/>
+<span>Grafo stradale</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<div style="margin-top: 10px; margin-bottom: 15px;">
+<a class="btn btn-default" download="table_access.csv" href="data/table_access.csv" id="download_access" target="_blank">
+<i aria-label="download icon" class="fas fa-download" role="presentation"></i>
+                      Scarica dati (.csv)
+                    </a>
+</div>
+</div>
+</div>
+</div>
+<div style="position: relative;">
+<div class="leaflet html-widget html-fill-item" id="map_access" style="width:100%;height:calc(100vh - 80px);"></div>
+<div id="legend_access_panel" style="top:20px;right:20px;width:240px;position:absolute;cursor:inherit; 
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    font-size: 13px;
+    z-index: 999;
+  ">
+<b>Infrastrutture lineari</b><br/>
+<div><span style="background:#0074D9;width:14px;height:3px;display:inline-block;margin-right:6px;"></span>Tracciato ferroviario</div>
+<div><span style="background:#636363;width:14px;height:3px;display:inline-block;margin-right:6px;"></span>Grafo stradale</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="table_access" style="width:100%;height:auto;"></div>
+</div>
+</div>
+</div>
+</body>
+</div>
+<script src="vendor/jquery-3.6.0/jquery.min.js"></script><script src="vendor/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><script src="vendor/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="vendor/leaflet-1.3.1/leaflet.js"></script><script src="vendor/proj4-2.6.2/proj4.min.js"></script><script src="vendor/Proj4Leaflet-1.0.1/proj4leaflet.js"></script><script src="vendor/leaflet-binding-2.2.2/leaflet.js"></script><script src="vendor/crosstalk-1.2.1/js/crosstalk.min.js"></script><script src="vendor/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><script src="vendor/leaflet-awesomemarkers-2.0.3/leaflet.awesome-markers.min.js"></script><script src="vendor/leaflet-markercluster-1.0.5/leaflet.markercluster.js"></script><script src="vendor/leaflet-markercluster-1.0.5/leaflet.markercluster.freezable.js"></script><script src="vendor/leaflet-markercluster-1.0.5/leaflet.markercluster.layersupport.js"></script><script src="vendor/maplibre-gl.js"></script><script src="vendor/leaflet-maplibre-gl.js"></script><script src="data/atlante-data.js"></script><script src="app.js"></script></body>
+</html>

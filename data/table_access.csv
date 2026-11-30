@@ -1,0 +1,89 @@
+﻿Comune,Provincia,Regione,Distanza media,Distanza aeroporti (auto),Distanza aeroporti (treno),Distanza stazioni (auto)
+Accadia,Foggia,Puglia,167.06,146.84,159.67,194.69
+Alberona,Foggia,Puglia,172.42,162.11,141.38,213.78
+Anzano di Puglia,Foggia,Puglia,176.69,159.91,162.41,207.76
+Biccari,Foggia,Puglia,177.36,157.31,165.77,208.98
+Bovino,Foggia,Puglia,164.52,144.55,155.58,193.44
+Candela,Foggia,Puglia,154.09,129.01,157.31,175.93
+Carlantino,Foggia,Puglia,204.65,184,195.96,234
+Carpino,Foggia,Puglia,212.4,195.98,203.74,237.49
+Casalnuovo Monterotaro,Foggia,Puglia,168.39,156.27,141.38,207.53
+Casalvecchio di Puglia,Foggia,Puglia,168.39,156.27,141.38,207.53
+Castelluccio dei Sauri,Foggia,Puglia,150.8,130.93,140.84,180.64
+Castelluccio Valmaggiore,Foggia,Puglia,176.82,156.32,165.77,208.37
+Castelnuovo della Daunia,Foggia,Puglia,168.39,156.27,141.38,207.53
+Celenza Valfortore,Foggia,Puglia,183.79,180,141.38,230
+Celle di San Vito,Foggia,Puglia,180.86,162.38,165.77,214.43
+Chieuti,Foggia,Puglia,207.82,194.88,186.76,241.8
+Deliceto,Foggia,Puglia,172.39,158.22,152.89,206.07
+Faeto,Foggia,Puglia,182.13,164.29,165.77,216.34
+Ischitella,Foggia,Puglia,213.14,192.74,216.35,230.33
+Isole Tremiti,Foggia,Puglia,193.66,177.24,182.14,221.61
+Monteleone di Puglia,Foggia,Puglia,174.67,156.04,164.07,203.9
+Motta Montecorvino,Foggia,Puglia,171.65,161.09,141.38,212.47
+Orsara di Puglia,Foggia,Puglia,175.21,157.56,161.69,206.37
+Panni,Foggia,Puglia,171.21,151.32,162.18,200.13
+Peschici,Foggia,Puglia,222.82,204.8,224.31,239.35
+Pietramontecorvino,Foggia,Puglia,168.39,156.27,141.38,207.53
+Poggio Imperiale,Foggia,Puglia,180.81,165.53,165.04,211.86
+Rignano Garganico,Foggia,Puglia,158.93,146.86,138.09,191.85
+Rocchetta Sant'Antonio,Foggia,Puglia,163.38,142.41,158.56,189.18
+Rodi Garganico,Foggia,Puglia,217.38,199.39,214.9,237.85
+Roseto Valfortore,Foggia,Puglia,187.55,172.6,165.77,224.27
+San Marco la Catola,Foggia,Puglia,183.79,180,141.38,230
+Sant'Agata di Puglia,Foggia,Puglia,161.6,141.37,154.22,189.22
+Serracapriola,Foggia,Puglia,210.89,199.68,186.4,246.6
+Volturara Appula,Foggia,Puglia,178.51,171.38,141.38,222.76
+Volturino,Foggia,Puglia,178.87,171.78,141.38,223.45
+Ordona,Foggia,Puglia,143.31,121.91,137.36,170.67
+Zapponeta,Foggia,Puglia,126.49,116.31,108.48,154.67
+Binetto,Bari,Puglia,101.74,95.9,100.21,109.12
+Poggiorsini,Bari,Puglia,126.32,109.68,143.55,125.75
+Faggiano,Taranto,Puglia,129.39,132.77,140.8,114.59
+Fragagnano,Taranto,Puglia,132.52,136.89,143.65,117.01
+Montemesola,Taranto,Puglia,127.24,127.06,140.15,114.5
+Monteparano,Taranto,Puglia,130.88,134.2,143.26,115.18
+Roccaforzata,Taranto,Puglia,129.24,132.36,140.96,114.42
+Torricella,Taranto,Puglia,141.08,146.17,150.3,126.76
+Andrano,Lecce,Puglia,194.63,207.14,204.07,172.68
+Arnesano,Lecce,Puglia,157.02,165.45,163.39,142.22
+Bagnolo del Salento,Lecce,Puglia,182.42,192.64,192.5,162.12
+Botrugno,Lecce,Puglia,184.61,196.6,193.46,163.76
+Cannole,Lecce,Puglia,181.37,188.07,194.42,161.63
+Caprarica di Lecce,Lecce,Puglia,163.95,172.53,170.44,148.88
+Carpignano Salentino,Lecce,Puglia,178.98,184.27,193.62,159.06
+Castri di Lecce,Lecce,Puglia,163.84,172.47,170.24,148.82
+Castrignano de' Greci,Lecce,Puglia,173.42,182.98,183.43,153.85
+Cursi,Lecce,Puglia,178.33,188.34,189.45,157.19
+Diso,Lecce,Puglia,192.27,204.2,202.02,170.6
+Gagliano del Capo,Lecce,Puglia,210.07,222.3,223.32,184.58
+Giuggianello,Lecce,Puglia,183.94,195.26,193.33,163.22
+Giurdignano,Lecce,Puglia,189.24,199.28,200.68,167.77
+Martignano,Lecce,Puglia,166.88,174.66,175,150.97
+Melpignano,Lecce,Puglia,174.54,184.69,184.3,154.65
+Miggiano,Lecce,Puglia,196.57,208.6,208.81,172.29
+Minervino di Lecce,Lecce,Puglia,188.88,199.66,199.38,167.59
+Montesano Salentino,Lecce,Puglia,194.59,205.97,207.73,170.07
+Morciano di Leuca,Lecce,Puglia,211.08,223.44,226.94,182.88
+Muro Leccese,Lecce,Puglia,181.77,192.52,191.15,161.63
+Neviano,Lecce,Puglia,179.71,186.22,201.38,151.52
+Nociglia,Lecce,Puglia,188.39,199.35,200.58,165.25
+Ortelle,Lecce,Puglia,189.35,201.52,198.1,168.45
+Palmariggi,Lecce,Puglia,185.37,194.94,197.72,163.45
+Patù,Lecce,Puglia,211.4,224.46,225.14,184.6
+Salve,Lecce,Puglia,210.49,221.29,229.35,180.84
+Sanarica,Lecce,Puglia,183.78,194.73,193.15,163.44
+San Pietro in Lama,Lecce,Puglia,156.84,165.16,162.73,142.62
+Santa Cesarea Terme,Lecce,Puglia,192.55,206.43,197.72,173.51
+Seclì,Lecce,Puglia,177.52,183.76,199.46,149.35
+Sogliano Cavour,Lecce,Puglia,172.86,184.14,182.07,152.39
+Specchia,Lecce,Puglia,198.47,212.25,209.02,174.12
+Spongano,Lecce,Puglia,192.2,204.08,201.66,170.86
+Sternatia,Lecce,Puglia,167.04,176.51,174.74,149.87
+Supersano,Lecce,Puglia,190.85,195.8,216.61,160.14
+Surano,Lecce,Puglia,191.67,204.51,200.62,169.88
+Tiggiano,Lecce,Puglia,204.32,216.24,216.72,180.01
+Uggiano la Chiesa,Lecce,Puglia,191.84,202.85,201.95,170.73
+Zollino,Lecce,Puglia,170.18,180.48,177.11,152.97
+San Cassiano,Lecce,Puglia,185.7,197.59,194.79,164.72
+Castro,Lecce,Puglia,192.6,205.95,198.99,172.86
